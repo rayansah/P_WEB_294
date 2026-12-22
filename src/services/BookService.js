@@ -62,3 +62,10 @@ export const getCategories = () => {
 export const findOrCreateAuthor = (author) => {
   return apiClient.post('/authors', author)
 }
+export const getRatings = (bookId) => {
+  return apiClient.get('/ratings', { params: { bookId } })
+}
+
+export const addRating = (rating) => {
+  return apiClient.post('/ratings', rating)
+}
