@@ -1,14 +1,39 @@
 import axios from 'axios'
 
 const apiClient = axios.create({
-  // baseURL: 'https://my-json-server.typicode.com/GregLeBarbar/passion-lecture-json-server/',
-  baseURL: 'http://localhost:3000',
+  baseURL: 'http://localhost:3333',
   headers: {
     Accept: 'application/json',
     'Content-Type': 'application/json',
   },
 })
 
-export const findUser = (pseudo, password) => {
-  return apiClient.get('/users', { params: { pseudo, password } })
+// Connexion et sauvegarde du token
+export const findUser = async (pseudo, password) => {
+  const response = await apiClient.post('/api/login', {
+    pseudo,
+    password,
+  })
+
+  sessionStorage.setItem('token', response.data.token)
+
+  return response
+}
+
+// Déconnexion
+export const logout = async () => {
+  const token = sessionStorage.getItem('token')
+
+  await apiClient.post(
+    '/api/logout',
+    {},
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    },
+  )
+
+  sessionStorage.removeItem('token')
+  sessionStorage.removeItem('user')
 }

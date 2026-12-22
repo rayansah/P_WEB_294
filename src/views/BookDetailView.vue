@@ -65,13 +65,20 @@ async function submitComment() {
       <div class="container formulaire" v-if="book">
         <div class="presentation-livre">
           <div class="couverture grande">
-            <img :src="book.coverImage || '/images/couverture-indisponible.jpg'" :alt="'Couverture de ' + book.title" @error.once="$event.target.src = '/images/couverture-indisponible.jpg'" />
+            <img
+              :src="book.coverImage || '/images/couverture-indisponible.jpg'"
+              :alt="'Couverture de ' + book.title"
+              @error.once="$event.target.src = '/images/couverture-indisponible.jpg'"
+            />
           </div>
           <div class="informations-livre">
             <h1>{{ book.title }}</h1>
-            <div>{{ book.numberOfPages }} pages</div>
-            <!-- Ne pas inventer les propriétés absentes de db.json. -->
-            <p class="texte-manquant">{{ book.authorFirstName }}</p>
+            <div>{{ book.pages }} pages</div>
+            <p class="texte-manquant">{{ book.author?.firstName }} {{ book.author?.lastName }}</p>
+            <p>Catégorie : {{ book.category?.name }}</p>
+            <p>Éditeur : {{ book.publisher }}</p>
+            <p>Année : {{ book.publicationYear }}</p>
+            <p>Publié par : {{ book.user?.pseudo }}</p>
             <button class="bouton" type="button">Lire l’extrait PDF</button>
           </div>
         </div>

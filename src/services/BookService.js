@@ -2,7 +2,7 @@ import axios from 'axios'
 
 const apiClient = axios.create({
   // baseURL: 'https://my-json-server.typicode.com/GregLeBarbar/passion-lecture-json-server/',
-  baseURL: 'http://localhost:3000',
+  baseURL: 'http://localhost:3333',
   headers: {
     Accept: 'application/json',
     'Content-Type': 'application/json',
