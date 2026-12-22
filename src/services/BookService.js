@@ -1,44 +1,64 @@
 import axios from 'axios'
 
 const apiClient = axios.create({
-  // baseURL: 'https://my-json-server.typicode.com/GregLeBarbar/passion-lecture-json-server/',
   baseURL: 'http://localhost:3333',
   headers: {
     Accept: 'application/json',
-    'Content-Type': 'application/json',
   },
 })
 
-// Utilisation de la syntaxe "const nomFonction = (params) => { ... }"
+// Ajouter automatiquement le token aux requêtes
+apiClient.interceptors.request.use((config) => {
+  const token = sessionStorage.getItem('token')
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
+
+  return config
+})
+
+// Récupérer tous les livres
 export const getBooks = () => {
   return apiClient.get('/books')
 }
 
+// Récupérer un livre
 export const getBook = (id) => {
-  // Correction : My JSON Server utilise le pluriel même pour un seul item
   return apiClient.get(`/books/${id}`)
 }
 
+// Modifier un livre
 export const updateBook = (id, book) => {
   return apiClient.put(`/books/${id}`, book)
 }
+
+// Ajouter un livre
 export const addBook = (book) => {
-  // Correction : My JSON Server utilise le pluriel même pour un seul item
-  return apiClient.post(`/books/`, book)
+  return apiClient.post('/books', book)
 }
 
-export const deletBook = (id, book) => {
-  return apiClient.delete(`/books/${id}`, book)
+// Supprimer un livre
+export const deletBook = (id) => {
+  return apiClient.delete(`/books/${id}`)
 }
 
-export const findUser = (pseudo, password) => {
-  return apiClient.get('/users', { params: { pseudo, password } })
-}
+// Utiliser le service d'authentification
+export { findUser } from './Authservice.js'
 
+// Récupérer les commentaires
 export const getComments = (bookId) => {
   return apiClient.get('/comments', { params: { bookId } })
 }
 
+// Ajouter un commentaire
 export const addComment = (comment) => {
   return apiClient.post('/comments', comment)
+}
+export const getCategories = () => {
+  return apiClient.get('/categories')
+}
+
+export const findOrCreateAuthor = (author) => {
+  return apiClient.post('/authors', author)
 }

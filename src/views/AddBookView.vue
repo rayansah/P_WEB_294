@@ -1,34 +1,61 @@
-<!-- Page visuelle autonome : aucun script, import, routeur ni CSS externe. -->
 <script setup>
-import { addBook, getBooks } from '@/services/BookService'
-import { ref } from 'vue'
-import { findAuthor, addAuthor } from '@/services/Authorservice'
+import { addBook, getCategories, findOrCreateAuthor } from '@/services/BookService'
+import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
 const book = ref({})
+const categories = ref([])
+const erreur = ref('')
+
+// Récupérer les catégories depuis la base de données
+onMounted(async () => {
+  try {
+    const response = await getCategories()
+    categories.value = response.data
+  } catch {
+    erreur.value = 'Impossible de récupérer les catégories'
+  }
+})
 
 async function handleSubmit() {
-  const firstName = book.value.authorFirstName.trim()
-  const lastName = book.value.authorLastName.trim()
+  erreur.value = ''
 
-  const response = await findAuthor(firstName, lastName)
+  try {
+    // Récupérer ou créer l'auteur
+    const response = await findOrCreateAuthor({
+      firstName: book.value.authorFirstName.trim(),
+      lastName: book.value.authorLastName.trim(),
+    })
 
-  if (response.data.length === 0) {
-    await addAuthor({ firstName, lastName })
+    const author = response.data
+
+    // Enregistrer le livre
+    await addBook({
+      title: book.value.title,
+      pages: Number(book.value.pages),
+      summary: book.value.summary,
+      publisher: book.value.publisher,
+      publicationYear: Number(book.value.publicationYear),
+      coverImage: book.value.coverImage || null,
+      excerpt: book.value.excerpt || null,
+      categoryId: Number(book.value.categoryId),
+      authorId: author.id,
+    })
+
+    alert('Votre livre a bien été enregistré')
+    router.push({ name: 'books' })
+  } catch (error) {
+    erreur.value = error.response?.data?.errors?.[0]?.message || "Erreur lors de l'ajout du livre"
   }
-
-  await addBook({
-    ...book.value,
-    authorFirstName: firstName,
-    authorLastName: lastName,
-    postedBy: 'Jeremy',
-  })
-
-  alert('Votre livre a bien été enregistré')
 }
 </script>
+
 <template>
   <div class="page">
     <header class="entete">
-      <RouterLink class="logo" :to="{ name: 'home' }">Passion lecture</RouterLink>
+      <RouterLink class="logo" :to="{ name: 'home' }"> Passion lecture </RouterLink>
+
       <nav aria-label="Navigation principale">
         <RouterLink :to="{ name: 'home' }">Accueil</RouterLink>
         <RouterLink :to="{ name: 'books' }">Catalogue</RouterLink>
@@ -39,132 +66,103 @@ async function handleSubmit() {
 
     <section class="contenu">
       <h1>Ajouter un ouvrage</h1>
-      <p>Renseigne les informations du livre. Tous les champs sont requis.</p>
+      <p>Renseigne les informations du livre.</p>
+
       <form @submit.prevent="handleSubmit" class="formulaire">
         <div class="grille-formulaire">
           <div class="champ">
             <label for="titre">Titre</label>
-            <input
-              id="titre"
-              name="titre"
-              type="text"
-              value=""
-              placeholder="Saisir…"
-              v-model="book.title"
-              required
-            />
+            <input id="titre" type="text" placeholder="Saisir…" v-model="book.title" required />
           </div>
+
           <div class="champ">
-            <label for="categorie">Catégorie</label
-            ><select id="categorie" name="categorie" v-model="book.category" required>
-              <option value="">Choisir une catégorie</option>
-              <option>Roman</option>
-              <option>Bande dessinée</option>
-              <option>Manga</option>
-              <option>Livre</option>
+            <label for="categorie">Catégorie</label>
+
+            <select id="categorie" v-model="book.categoryId" required>
+              <option disabled value="">Choisir une catégorie</option>
+
+              <option v-for="category in categories" :key="category.id" :value="category.id">
+                {{ category.name }}
+              </option>
             </select>
           </div>
+
           <div class="champ">
             <label for="prenom">Prénom de l’auteur</label>
             <input
               id="prenom"
-              name="prenom"
               type="text"
-              value=""
               placeholder="Saisir…"
               v-model="book.authorFirstName"
               required
             />
           </div>
+
           <div class="champ">
             <label for="nom">Nom de l’auteur</label>
             <input
               id="nom"
-              name="nom"
               type="text"
-              value=""
               placeholder="Saisir…"
-              required
               v-model="book.authorLastName"
+              required
             />
           </div>
+
           <div class="champ">
             <label for="editeur">Éditeur</label>
             <input
               id="editeur"
-              name="editeur"
               type="text"
-              value=""
               placeholder="Saisir…"
               v-model="book.publisher"
               required
             />
           </div>
+
           <div class="champ">
             <label for="annee">Année d’édition</label>
-            <input
-              id="annee"
-              name="annee"
-              type="number"
-              value=""
-              placeholder="Saisir…"
-              v-model="book.publicationYear"
-              required
-            />
+            <input id="annee" type="number" v-model.number="book.publicationYear" required />
           </div>
+
           <div class="champ">
             <label for="pages">Nombre de pages</label>
-            <input
-              id="pages"
-              name="pages"
-              type="number"
-              value=""
-              placeholder="Saisir…"
-              min="1"
-              v-model="book.numberOfPages"
-              required
-            />
+            <input id="pages" type="number" min="1" v-model.number="book.pages" required />
           </div>
+
           <div class="champ">
-            <label for="couverture">Image de couverture (chemin)</label>
-            <input
-              id="couverture"
-              name="couverture"
-              type="text"
-              value=""
-              placeholder="Saisir…"
-              v-model="book.coverImage"
-              required
-            />
+            <label for="couverture"> Image de couverture (facultatif) </label>
+            <input id="couverture" type="text" placeholder="Saisir…" v-model="book.coverImage" />
           </div>
         </div>
+
         <div class="champ">
-          <label for="extrait">Extrait PDF (chemin relatif)</label>
+          <label for="extrait">Extrait PDF (facultatif)</label>
           <input
             id="extrait"
-            name="extrait"
             type="text"
-            value=""
             placeholder="/extraits/mon-livre.pdf"
             v-model="book.excerpt"
-            required
           />
         </div>
+
         <div class="champ">
-          <label for="resume">Résumé</label
-          ><textarea
+          <label for="resume">Résumé</label>
+          <textarea
             id="resume"
-            name="resume"
             rows="3"
             placeholder="Saisir…"
             v-model="book.summary"
             required
           ></textarea>
         </div>
+
+        <p v-if="erreur" style="color: red">{{ erreur }}</p>
+
         <div class="actions">
-          <button class="bouton" type="submit" title="Maquette statique : action à programmer">
-            Ajouter le livre</button
-          ><button type="button" class="bouton secondaire">Annuler</button>
+          <button class="bouton" type="submit">Ajouter le livre</button>
+
+          <RouterLink :to="{ name: 'books' }" class="bouton secondaire"> Annuler </RouterLink>
         </div>
       </form>
     </section>
@@ -172,7 +170,7 @@ async function handleSubmit() {
     <footer>
       <strong>Passion lecture · Projet de classe</strong>
 
-      <p>Créé par : [prénoms du groupe] &nbsp; · &nbsp; Contact : [adresse e-mail du groupe]</p>
+      <p>Créé par : [prénoms du groupe] · Contact : [adresse e-mail du groupe]</p>
     </footer>
   </div>
 </template>
