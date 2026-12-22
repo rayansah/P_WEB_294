@@ -76,6 +76,9 @@ async function handleLoginSubmit() {
 
         <button type="submit" class="bouton">Se connecter</button>
       </form>
+      <RouterLink :to="{ name: 'register' }" class="lien">
+        Pas encore de compte ? S'inscrire
+      </RouterLink>
 
       <RouterLink :to="{ name: 'books' }" class="lien-visuel lien">
         Retour au catalogue

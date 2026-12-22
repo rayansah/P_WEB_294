@@ -37,3 +37,6 @@ export const logout = async () => {
   sessionStorage.removeItem('token')
   sessionStorage.removeItem('user')
 }
+export const register = (user) => {
+  return apiClient.post('/api/register', user)
+}

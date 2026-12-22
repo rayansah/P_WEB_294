@@ -6,6 +6,7 @@ import AddBookView from '@/views/AddBookView.vue'
 import DeleteBookView from '@/views/DeleteBookView.vue'
 import LoginView from '@/views/LoginView.vue'
 import MyBooksView from '@/services/MyBooksView.vue'
+import RegisterView from '@/views/RegisterView.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -49,6 +50,11 @@ const router = createRouter({
       path: '/my-books',
       name: 'my-books',
       component: MyBooksView,
+    },
+    {
+      path: '/register',
+      name: 'register',
+      component: RegisterView,
     },
   ],
 })
