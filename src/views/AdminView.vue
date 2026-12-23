@@ -13,7 +13,11 @@ import AppHeader from '@/component/AppHeader.vue'
 
       <ul class="liste-livres">
         <li class="ligne-admin">
-          <img src="/images/le-petit-prince.jpg" alt="Couverture : Le Petit Prince" class="image-livre miniature" />
+          <img
+            src="/images/le-petit-prince.jpg"
+            alt="Couverture : Le Petit Prince"
+            class="image-livre miniature"
+          />
           <button type="button" class="lien-visuel titre-livre">Le Petit Prince</button
           ><span>Par Jeremie</span>
           <div class="actions">
@@ -22,7 +26,11 @@ import AppHeader from '@/component/AppHeader.vue'
           </div>
         </li>
         <li class="ligne-admin">
-          <img src="/images/tintin-au-tibet.jpg" alt="Couverture : Tintin au Tibet" class="image-livre miniature" />
+          <img
+            src="/images/tintin-au-tibet.jpg"
+            alt="Couverture : Tintin au Tibet"
+            class="image-livre miniature"
+          />
           <button type="button" class="lien-visuel titre-livre">Tintin au Tibet</button
           ><span>Par Alex</span>
           <div class="actions">
@@ -31,7 +39,11 @@ import AppHeader from '@/component/AppHeader.vue'
           </div>
         </li>
         <li class="ligne-admin">
-          <img src="/images/one-piece---tome-1.jpg" alt="Couverture : One Piece · Tome 1" class="image-livre miniature" />
+          <img
+            src="/images/one-piece---tome-1.jpg"
+            alt="Couverture : One Piece · Tome 1"
+            class="image-livre miniature"
+          />
           <button type="button" class="lien-visuel titre-livre">One Piece · Tome 1</button
           ><span>Par Léa</span>
           <div class="actions">
@@ -40,7 +52,11 @@ import AppHeader from '@/component/AppHeader.vue'
           </div>
         </li>
         <li class="ligne-admin">
-          <img src="/images/letranger.jpg" alt="Couverture : L’Étranger" class="image-livre miniature" />
+          <img
+            src="/images/letranger.jpg"
+            alt="Couverture : L’Étranger"
+            class="image-livre miniature"
+          />
           <button type="button" class="lien-visuel titre-livre">L’Étranger</button
           ><span>Par Sam</span>
           <div class="actions">
@@ -49,7 +65,11 @@ import AppHeader from '@/component/AppHeader.vue'
           </div>
         </li>
         <li class="ligne-admin">
-          <img src="/images/le-tour-du-monde-en-quatre-vingts-jours.jpg" alt="Couverture : Le Tour du monde" class="image-livre miniature" />
+          <img
+            src="/images/le-tour-du-monde-en-quatre-vingts-jours.jpg"
+            alt="Couverture : Le Tour du monde"
+            class="image-livre miniature"
+          />
           <button type="button" class="lien-visuel titre-livre">Le Tour du monde</button
           ><span>Par Nina</span>
           <div class="actions">
@@ -63,7 +83,7 @@ import AppHeader from '@/component/AppHeader.vue'
     <footer>
       <strong>Passion lecture · Projet de classe</strong>
 
-      <p>Créé par : [prénoms du groupe] &nbsp; · &nbsp; Contact : [adresse e-mail du groupe]</p>
+      <p>Créé par : Rayan Sahbani &nbsp; · &nbsp; Contact : pa62yjh@eduvaud.ch</p>
     </footer>
   </div>
 </template>

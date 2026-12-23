@@ -9,7 +9,6 @@ onMounted(async () => {
   const response = await getBooks()
   books.value = response.data.sort((a, b) => b.id - a.id).slice(0, 5)
 })
-
 </script>
 
 <template>
@@ -52,7 +51,7 @@ onMounted(async () => {
 
     <footer>
       <strong>Passion lecture · Projet de classe</strong>
-      <p>Créé par : [prénoms du groupe] · Contact : [adresse e-mail du groupe]</p>
+      <p>Créé par : Rayan Sahbani · Contact : pa62yjh@eduvaud.ch</p>
     </footer>
   </div>
 </template>

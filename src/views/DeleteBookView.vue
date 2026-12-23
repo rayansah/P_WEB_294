@@ -96,7 +96,7 @@ async function handleDelete() {
     <footer>
       <strong>Passion lecture · Projet de classe</strong>
 
-      <p>Créé par : [prénoms du groupe] · Contact : [adresse e-mail du groupe]</p>
+      <p>Créé par : Rayan Sahbani · Contact : pa62yjh@eduvaud.ch</p>
     </footer>
   </div>
 </template>
