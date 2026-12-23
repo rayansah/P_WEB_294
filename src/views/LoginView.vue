@@ -1,4 +1,5 @@
 <script setup>
+import AppHeader from '@/component/AppHeader.vue'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { findUser } from '@/services/Authservice.js'
@@ -31,17 +32,7 @@ async function handleLoginSubmit() {
 
 <template>
   <div class="page">
-    <header class="entete">
-      <button type="button" class="lien-visuel logo">Passion lecture</button>
-
-      <nav aria-label="Navigation principale">
-        <button type="button" class="lien-visuel">Accueil</button>
-
-        <RouterLink :to="{ name: 'books' }" class="lien-visuel"> Catalogue </RouterLink>
-
-        <button type="button" class="bouton">Se connecter</button>
-      </nav>
-    </header>
+    <AppHeader />
 
     <section class="contenu">
       <h1>Se connecter</h1>

@@ -1,4 +1,5 @@
 <script setup>
+import AppHeader from '@/component/AppHeader.vue'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { register } from '@/services/Authservice.js'
@@ -36,15 +37,7 @@ async function handleSubmit() {
 
 <template>
   <div class="page">
-    <header class="entete">
-      <RouterLink class="logo" :to="{ name: 'home' }"> Passion lecture </RouterLink>
-
-      <nav aria-label="Navigation principale">
-        <RouterLink :to="{ name: 'home' }">Accueil</RouterLink>
-        <RouterLink :to="{ name: 'books' }">Catalogue</RouterLink>
-        <RouterLink :to="{ name: 'login' }">Se connecter</RouterLink>
-      </nav>
-    </header>
+    <AppHeader />
 
     <section class="contenu">
       <h1>Créer un compte</h1>

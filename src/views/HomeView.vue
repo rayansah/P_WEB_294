@@ -1,61 +1,20 @@
 <script setup>
+import AppHeader from '@/component/AppHeader.vue'
 import { getBooks } from '@/services/BookService'
-import { logout } from '@/services/Authservice.js'
 import { onMounted, ref } from 'vue'
 
 const books = ref([])
-const user = ref(
-  sessionStorage.getItem('token') ? JSON.parse(sessionStorage.getItem('user') || 'null') : null,
-)
 
 onMounted(async () => {
   const response = await getBooks()
   books.value = response.data.sort((a, b) => b.id - a.id).slice(0, 5)
 })
 
-// Déconnexion
-async function handleLogout() {
-  try {
-    await logout()
-    sessionStorage.removeItem('user')
-    user.value = null
-
-    alert('Vous êtes déconnecté')
-  } catch (error) {
-    if (error.response?.status === 401) {
-      sessionStorage.removeItem('token')
-      sessionStorage.removeItem('user')
-      user.value = null
-    } else {
-      alert('Erreur lors de la déconnexion')
-    }
-  }
-}
 </script>
 
 <template>
   <div class="page">
-    <header class="entete">
-      <RouterLink class="logo" :to="{ name: 'home' }"> Passion lecture </RouterLink>
-
-      <nav aria-label="Navigation principale">
-        <RouterLink :to="{ name: 'home' }">Accueil</RouterLink>
-
-        <RouterLink :to="{ name: 'books' }">Catalogue</RouterLink>
-
-        <template v-if="user">
-          <RouterLink :to="{ name: 'add-book' }"> Ajouter un livre </RouterLink>
-
-          <RouterLink :to="{ name: 'my-books' }"> Mes livres </RouterLink>
-
-          <span>{{ user.pseudo }}</span>
-
-          <button class="bouton" @click="handleLogout">Se déconnecter</button>
-        </template>
-
-        <RouterLink v-else :to="{ name: 'login' }"> Se connecter </RouterLink>
-      </nav>
-    </header>
+    <AppHeader />
 
     <section class="contenu" aria-labelledby="accueil-titre">
       <div class="accueil-banniere">

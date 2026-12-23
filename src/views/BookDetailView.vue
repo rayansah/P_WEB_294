@@ -1,4 +1,5 @@
 <script setup>
+import AppHeader from '@/component/AppHeader.vue'
 import { getBook, getComments, addComment, getRatings, addRating } from '@/services/BookService'
 import { ref, onMounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -99,16 +100,7 @@ async function submitComment() {
 
 <template>
   <div class="page book-detail">
-    <header class="entete">
-      <RouterLink class="logo" :to="{ name: 'home' }"> Passion lecture </RouterLink>
-
-      <nav aria-label="Navigation principale">
-        <RouterLink :to="{ name: 'home' }">Accueil</RouterLink>
-        <RouterLink :to="{ name: 'books' }">Catalogue</RouterLink>
-        <RouterLink :to="{ name: 'add-book' }"> Ajouter un livre </RouterLink>
-        <RouterLink :to="{ name: 'my-books' }">Mes livres</RouterLink>
-      </nav>
-    </header>
+    <AppHeader />
 
     <section class="contenu" aria-label="Détail du livre">
       <RouterLink class="lien" :to="{ name: 'books' }"> ← Retour au catalogue </RouterLink>

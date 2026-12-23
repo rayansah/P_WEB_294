@@ -1,4 +1,5 @@
 <script setup>
+import AppHeader from '@/component/AppHeader.vue'
 import { getBook, deletBook } from '@/services/BookService'
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -57,16 +58,7 @@ async function handleDelete() {
 
 <template>
   <div class="page">
-    <header class="entete">
-      <RouterLink class="logo" :to="{ name: 'home' }"> Passion lecture </RouterLink>
-
-      <nav aria-label="Navigation principale">
-        <RouterLink :to="{ name: 'home' }">Accueil</RouterLink>
-        <RouterLink :to="{ name: 'books' }">Catalogue</RouterLink>
-        <RouterLink :to="{ name: 'add-book' }"> Ajouter un livre </RouterLink>
-        <RouterLink :to="{ name: 'my-books' }">Mes livres</RouterLink>
-      </nav>
-    </header>
+    <AppHeader />
 
     <section class="contenu">
       <h1>Supprimer mon ouvrage</h1>

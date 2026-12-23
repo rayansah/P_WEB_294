@@ -1,16 +1,10 @@
-<!-- Page visuelle autonome : aucun script, import, routeur ni CSS externe. -->
+<script setup>
+import AppHeader from '@/component/AppHeader.vue'
+</script>
+
 <template>
   <div class="page">
-    <header class="entete">
-      <button type="button" class="lien-visuel logo">Passion lecture</button>
-      <nav aria-label="Navigation principale">
-        <button type="button" class="lien-visuel">Accueil</button>
-        <button type="button" class="lien-visuel">Catalogue</button>
-        <button type="button" class="lien-visuel">Ajouter un livre</button>
-        <button type="button" class="lien-visuel">Mon profil</button>
-        <button type="button" class="bouton secondaire">Déconnexion</button>
-      </nav>
-    </header>
+    <AppHeader />
 
     <section class="contenu">
       <h1>Gestion des ouvrages</h1>

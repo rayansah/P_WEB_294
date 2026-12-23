@@ -69,3 +69,17 @@ export const getRatings = (bookId) => {
 export const addRating = (rating) => {
   return apiClient.post('/ratings', rating)
 }
+export const getFavorites = () => {
+  return apiClient.get('/favorites')
+}
+
+export const addFavorite = (bookId) => {
+  return apiClient.post('/favorites', { bookId })
+}
+
+export const removeFavorite = (bookId) => {
+  return apiClient.delete(`/favorites/${bookId}`)
+}
+export const getUserProfile = (id) => {
+  return apiClient.get(`/users/${id}`)
+}
