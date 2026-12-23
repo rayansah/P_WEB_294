@@ -128,9 +128,15 @@ async function submitComment() {
             <p>Année : {{ book.publicationYear }}</p>
             <p>Publié par : {{ book.user?.pseudo }}</p>
 
-            <button v-if="book.excerpt" class="bouton" type="button" disabled>
+            <a
+              v-if="book.excerpt"
+              :href="book.excerpt"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bouton"
+            >
               Lire l’extrait PDF
-            </button>
+            </a>
           </div>
         </div>
 
